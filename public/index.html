@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>RF SUPER AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#edf6ff;font-family:Arial,sans-serif}
+header{padding:18px;background:#0d2038;border-bottom:1px solid #1d3b5c;display:flex;align-items:center;gap:12px}
+.logo{background:#168bff;padding:14px;border-radius:14px;font-weight:bold}
+h1{font-size:19px;margin:0}
+main{max-width:800px;margin:auto;padding:18px 14px 110px}
+.hero{padding:20px;background:#102943;border:1px solid #1d4567;border-radius:18px}
+.hero p{color:#a9c7e4;line-height:1.5}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.tool{padding:15px;background:#10243c;color:white;border:1px solid #1d4567;border-radius:12px}
+#chat{display:flex;flex-direction:column;gap:12px}
+.msg{padding:13px;border-radius:14px;max-width:90%;white-space:pre-wrap;line-height:1.5}
+.bot{background:#102943;align-self:flex-start}
+.user{background:#1556a0;align-self:flex-end}
+.composer{position:fixed;bottom:0;left:0;right:0;padding:12px;background:#071426;border-top:1px solid #1d3b5c;display:flex;gap:8px}
+input{flex:1;min-width:0;padding:14px;border-radius:12px;border:1px solid #1d4567;background:#10243c;color:white;font-size:15px}
+button{cursor:pointer}
+.send{background:#168bff;color:white;border:0;border-radius:12px;padding:12px 18px;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">RF</div>
+<div><h1>RF SUPER AI</h1><small>All-in-One AI Assistant</small></div>
+</header>
+<main>
+<section class="hero">
+<h2>Welcome to RF SUPER AI ⚡</h2>
+<p>Your personal AI assistant. Ask questions, learn coding, study and explore new ideas.</p>
+</section>
+<div class="tools">
+<button class="tool" onclick="quick('Teach me Python from beginner level')">💻 Coding Tutor</button>
+<button class="tool" onclick="quick('Help me with my studies')">📚 Study Helper</button>
+<button class="tool" onclick="quick('Give me a business idea')">🚀 Idea Lab</button>
+<button class="tool" onclick="quick('Explain artificial intelligence')">🧠 AI Explorer</button>
+</div>
+<div id="chat">
+<div class="msg bot">Hello! I am RF SUPER AI. How can I help you today? 😊</div>
+</div>
+</main>
+<div class="composer">
+<input id="prompt" placeholder="Ask RF SUPER AI..." />
+<button class="send" onclick="send()">Send</button>
+</div>
+<script>
+const chat=document.getElementById('chat');
+const input=document.getElementById('prompt');
+
+function add(text,who){
+const d=document.createElement('div');
+d.className='msg '+who;
+d.textContent=text;
+chat.appendChild(d);
+window.scrollTo(0,document.body.scrollHeight);
+}
+
+function quick(text){
+input.value=text;
+send();
+}
+
+function offline(q){
+const t=q.toLowerCase();
+if(/^(hi|hello|hey|namaste)/.test(t))
+return 'Hello! Welcome to RF SUPER AI. 😊';
+if(t.includes('time'))
+return 'Current time: '+new Date().toLocaleTimeString();
+if(t.includes('date')||t.includes('today'))
+return 'Today: '+new Date().toLocaleDateString();
+if(/^[\d\s+\-*/().%]+$/.test(q)){
+try{return 'Answer: '+Function('"use strict";return ('+q+')')()}
+catch{return 'Invalid calculation.'}
+}
+if(t.includes('who are you'))
+return 'I am RF SUPER AI, your personal assistant.';
+if(t.includes('python'))
+return 'Python is a beginner-friendly programming language. Start with print("Hello World")!';
+return 'Offline mode: I can answer basic questions, date, time and maths. For intelligent AI answers, online AI server setup is required.';
+}
+
+async function send(){
+const q=input.value.trim();
+if(!q)return;
+input.value='';
+add(q,'user');
+add(offline(q),'bot');
+}
+input.addEventListener('keydown',e=>{
+if(e.key==='Enter')send();
+});
+</script>
+</body>
+</html>
